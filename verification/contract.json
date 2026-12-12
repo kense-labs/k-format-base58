@@ -1,0 +1,1 @@
+{"scope":"使用 Bitcoin Base58 字母表编解码字节串，逐个保留前导零。可选忽略 CR、LF 与 CRLF，超输入位数额度或非法字符返回一基行列。未实现带校验和的地址格式，进制转换最坏为平方时间。","domain":"0–3 个前导零与 0–12 字节内容交叉五种正常和错误情况。对照 Python base58 的固定向量验证输出、非法字符、行列和额度不足时保留。另测 Hello World、特殊分隔符、零字节及重放。","mutant":["accumulate(digits, 58, 256, v)","accumulate(digits, 57, 256, v)"]}
