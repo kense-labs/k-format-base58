@@ -17,4 +17,7 @@ fn main() {
             law(k, valid, rc == 0, ok); k += 1;
         } j += 1;
     } }
+    var uenc: u8[>..] = []; format_base58::encode_u64(9876543210, uenc);
+    let udec, uok = format_base58::decode_u64(uenc[..]);
+    law(k, true, uok, udec == 9876543210 && format_base58::is_valid_base58(uenc[..], false) && format_base58::encoded_max_len(8) >= 11 && format_base58::decoded_max_len(11) >= 8);
 }
