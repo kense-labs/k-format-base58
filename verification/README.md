@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `b52f6bee04df2276d5fa40949d4d555edf85995d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a02f39a5e8aadf2b17ecbafba65bdeaaca0762b4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为使用 Bitcoin Base58 字母表编解码字节串，逐个保留前导零。可选忽略 CR、LF 与 CRLF，超输入位数额度或非法字符返回一基行列。未实现带校验和的地址格式，进制转换最坏为平方时间。
-- [独立判据及枚举](model.k) 生成 260 个观察值，期望为真的有 104 个，为假的有 156 个。
+- [独立判据及枚举](model.k) 生成 261 个观察值，期望为真的有 105 个，为假的有 156 个。
 - 输入边界为0–3 个前导零与 0–12 字节内容交叉五种正常和错误情况。对照 Python base58 的固定向量验证输出、非法字符、行列和额度不足时保留。另测 Hello World、特殊分隔符、零字节及重放。
-- 契约文件 SHA-256 为 `6b66ee27cdab6c8453eea9145f27b78cf2418113dcbe373fe71a489bc1182d13`。
+- 契约文件 SHA-256 为 `e3e46bbe6962b4b429592a6551d89f0a0b118a0d11018768b26b817dca35378d`。
 
 ## 结果
 
 ```text
-states: 519 generated, 260 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=259 Evaluate=259
-VERDICT: PASS
 states: 521 generated, 261 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=260 Evaluate=260
+VERDICT: PASS
+states: 523 generated, 262 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=261 Evaluate=261
 VERDICT: PASS
 ```
 
